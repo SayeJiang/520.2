@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>吾妻亲启</title>
+<style>
+html,body{margin:0;padding:0;height:100%;overflow:hidden;}
+
+body{
+  display:flex;justify-content:center;align-items:center;
+  background:radial-gradient(circle at 50% 40%,#3b1220,#1a060a);
+  font-family:"SimSun","STSong","PingFang SC",serif;
+  color:#f5e6e8;
+}
+
+/* 烛光 */
+body::before{
+  content:"";position:fixed;inset:0;
+  background:radial-gradient(circle at 50% 80%,rgba(255,200,150,.25),transparent 60%);
+  pointer-events:none;
+}
+
+/* 落花 */
+.petal{
+  position:fixed;top:-30px;
+  font-size:18px;color:rgba(255,255,255,.8);
+  animation:fall linear forwards;
+  pointer-events:none;
+}
+@keyframes fall{
+  to{transform:translateY(110vh) rotate(360deg);opacity:0;}
+}
+
+/* 信 */
+.letter{
+  position:relative;z-index:2;
+  max-width:740px;
+  padding:52px 44px;
+  font-size:20px;
+  line-height:2.3;
+  letter-spacing:1px;
+  background:rgba(255,255,255,.07);
+  border-radius:18px;
+  box-shadow:0 25px 70px rgba(0,0,0,.55);
+  animation:fadeIn 2.2s ease forwards;
+  opacity:0;
+}
+@keyframes fadeIn{
+  to{opacity:1;transform:translateY(0);}
+}
+
+.sign{
+  text-align:right;
+  margin-top:2em;
+  font-style:italic;
+}
+
+@media(max-width:600px){
+  body{padding:14px;}
+  .letter{font-size:17px;padding:30px 22px;}
+}
+</style>
+</head>
+<body>
+
+<!-- 音乐 -->
+<audio autoplay loop>
+  <source src="love.mp3" type="audio/mpeg">
+</audio>
+
+<!-- 落花 -->
+<div id="petals"></div>
+
+<div class="letter">
+  <p>吾妻亲启：</p>
+
+  <p>今日五月二十。</p>
+
+  <p>
+    你我朝夕相伴，日子平淡寻常，
+    幸得有你打理家事，冷暖相依。
+  </p>
+
+  <p>
+    我素来嘴笨，不善言辞，
+    满心情意，皆藏心底。
+    此生能与你相守，便是我最大的福气。
+  </p>
+
+  <p>
+    薄礼红包，略表心意，
+    礼轻，情重。
+  </p>
+
+  <p>
+    往后余生，
+    三餐四季，风雨与共，
+    岁岁相依，满心满眼，唯你一人。
+  </p>
+
+  <div class="sign">
+    夫：晓锋<br>
+    敬书
+  </div>
+</div>
+
+<script>
+setInterval(()=>{
+  const p=document.createElement('div');
+  p.className='petal';
+  p.innerText='🌸';
+  p.style.left=Math.random()*100+'vw';
+  p.style.fontSize=(14+Math.random()*10)+'px';
+  p.style.animationDuration=(6+Math.random()*4)+'s';
+  document.getElementById('petals').appendChild(p);
+  setTimeout(()=>p.remove(),10000);
+},500);
+</script>
+
+</body>
+</html>
